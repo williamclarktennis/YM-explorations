@@ -13,21 +13,25 @@ I did not update this website.
 ### Master's Thesis
 I would like to further revise my master's thesis, 
 but the document that I submitted at Universität Bonn is here.
+
+:::{.hidden}
+[thesis](pdfs/submitted-master-thesis.pdf)
+:::
+
 ```{=html}
-<button type="button" class="btn btn-success" onclick="window.open('pdfs/submitted-master-thesis.pdf', '_blank')">
-  View Master's Thesis
-</button>
+<a class="thesis-preview" href="pdfs/submitted-master-thesis.pdf" target="_blank" rel="noopener">
+  <img src="pics/submitted-master-thesis-preview.jpg" alt="Cover of On the Partition Function of Yang-Mills Lattice Theories">
+  <span>Open the submitted thesis (PDF)</span>
+</a>
 ```
+
 
 ### YouTube Videos
 
-- 46 Minute [video](https://youtu.be/o__aNd_dJfI) in which I present Sourav Chatterjee's derivation of 
+- 46 Minute video in which I present my master's thesis on Sourav Chatterjee's derivation of 
 the leading order formula for the $\mathrm{U}(N)$ lattice Yang Mills partition function. (September 2026)
-```{=html}
-<button type="button" class="btn btn-success" onclick="window.open('https://youtu.be/o__aNd_dJfI', '_blank')">
-  View Video
-</button>
-```
+
+[![Thesis Presentation](https://img.youtube.com/vi/o__aNd_dJfI/0.jpg)](https://www.youtube.com/watch?v=o__aNd_dJfI)
 
 
 - 2 hour 30 minute [video](https://youtu.be/hUaFmsPi5v0) in which I go through a proof
