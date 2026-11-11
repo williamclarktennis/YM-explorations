@@ -217,11 +217,11 @@
     "text": "\\[\n\\newcommand\\mcy{{\\mathcal{Y}}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\newcommand{\\C}{\\mathbb{C}}\n\\newcommand{\\Z}{\\mathbb{Z}}\n\\newcommand{\\Tr}{\\text{Tr}}\n\\def\\*#1{\\mathbf{#1}}\n\\]"
   },
   {
-    "objectID": "index.html#july-28-2026",
-    "href": "index.html#july-28-2026",
+    "objectID": "index.html#november-11-2026",
+    "href": "index.html#november-11-2026",
     "title": "’Tis the Yang-Mills Lattice",
-    "section": "July 28, 2026",
-    "text": "July 28, 2026\nIn this post, I’m prototyping a page about bridging the gap between undergraduate calculus and research in Yang Mills quantum gauge theory.\nThe motivation for this page is to help me overcome my lack of confidence in my calculus knowledge, which frequently causes me strife in my research into Yang Mills quantum gauge theory. The idea is to find a better solution than the following two reactions to this problem. The first reaction is to give up entirely on research into Yang Mills quantum gauge theory and focus purely on undergraduate level calculus. The second reaction is to deny that I lack some foundational knowledge in calculus, and press forward with increasing psychological strife into the modern papers on Yang Mills quantum theory.\nSo my proposed solution is to find logical statements in modern papers on Yang Mills theory whose proofs or derivations are treatable with undergrad level calculus, after unraveling the definitions.\nLet me begin with an example.\n\nProblem 1.\nThis problem comes from the section on the \\(\\phi^4_2\\) model in Brennecke (2026).\nSuppose \\(f, g \\in D(\\mathbb T^2) =\n\\{f \\in C^\\infty(\\R^2, \\C): f(x + k) = f(x) \\forall k \\in \\Z^2 \\}\\). Show that \\[\n\\left \\langle f, \\frac{1}{-\\Delta + m^2} g\n\\right \\rangle_{L^2(\\mathbb T^2, \\C)}\n=\n\\sum_{p \\in 2\\pi \\Z^2} \\frac{\\overline{\\hat{f}}(p) \\hat{g}(p) }{|p|^2 + m^2}.\n\\]\nThe formula, based on spectral calculus, for \\(\\frac{1}{-\\Delta + m^2} g\\) is \\[\n(\\frac{1}{-\\Delta + m^2} g) (p) =\n\\left( \\mathcal{F}^{-1} \\circ \\left[ \\frac{1}{|\\cdot|^2 + m^2}\n\\right] \\circ \\mathcal{F} \\right) (p)\n\\] where \\[\n(\\mathcal{F}f)(p) = \\frac{1}{(2\\pi)^{d/2}} \\int_{\\R^d}\n\\]\nI’m tempted to make a foray into Fourier theory after checking some course notes online. It looks to be a subject full of calculus problems."
+    "section": "November 11, 2026",
+    "text": "November 11, 2026\nI’m currently learning about probability theory in order to prepare for quant interviews. Yes, I am diverging from the Yang-Mills problem. However, as the Yang-Mills problem is highly probabilistic, I have a faint hope that I’ll not diverge too far.\nAn important aspect of basic probability theory is being able to count stuff. In the following video, I explain how to count using permutations with repetition, which are bijections from \\(\\{1, \\cdots, n \\}\\) to a multiset \\(\\{1, 1, \\cdots, 2, 2, \\cdots, 2, \\cdots, k, k, \\cdots, k\\}\\). I use an example from the Grimmett and Stirzaker book on probability theory involving Bridge.\n\n\n\nPermutations with Repetition"
   },
   {
     "objectID": "about.html",
@@ -235,7 +235,7 @@
     "href": "about.html#stuff-that-i-made-during-my-research",
     "title": "About",
     "section": "Stuff that I made during my research",
-    "text": "Stuff that I made during my research\n\nMaster’s Thesis\nI would like to further revise my master’s thesis, but the document that I submitted at Universität Bonn is here.\n\nthesis\n\n\n  View Master's Thesis\n\n\n\nYouTube Videos\n\n46 Minute video in which I present Sourav Chatterjee’s derivation of the leading order formula for the \\(\\mathrm{U}(N)\\) lattice Yang Mills partition function. (September 2026)\n\n\n  View Video\n\n\n2 hour 30 minute video in which I go through a proof of the computation of a Jacobian of a function arising in the study of the eigenvalues of a particular class of random matrices."
+    "text": "Stuff that I made during my research\n\nMaster’s Thesis\nI would like to further revise my master’s thesis, but the document that I submitted at Universität Bonn is here.\n\nthesis\n\n\n  \n  Open the submitted thesis (PDF)\n\n\n\nYouTube Videos\n\n46 Minute video in which I present my master’s thesis on Sourav Chatterjee’s derivation of the leading order formula for the \\(\\mathrm{U}(N)\\) lattice Yang Mills partition function. (September 2026)\n\n\n\n\nThesis Presentation\n\n\n\n2 hour 30 minute video in which I go through a proof of the computation of a Jacobian of a function arising in the study of the eigenvalues of a particular class of random matrices."
   },
   {
     "objectID": "cqft-listing.html",

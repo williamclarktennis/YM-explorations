@@ -20,27 +20,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -237,10 +217,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#july-28-2026" id="toc-july-28-2026" class="nav-link active" data-scroll-target="#july-28-2026">July 28, 2026</a>
-  <ul class="collapse">
-  <li><a href="#problem-1." id="toc-problem-1." class="nav-link" data-scroll-target="#problem-1.">Problem 1.</a></li>
-  </ul></li>
+  <li><a href="#november-11-2026" id="toc-november-11-2026" class="nav-link active" data-scroll-target="#november-11-2026">November 11, 2026</a></li>
   </ul>
 </nav>
     </div>
@@ -276,41 +253,21 @@ window.Quarto = {
 \def\*#1{\mathbf{#1}}
 \]</span></p>
 </div>
-<section id="july-28-2026" class="level2">
-<h2 class="anchored" data-anchor-id="july-28-2026">July 28, 2026</h2>
-<p>In this post, I’m prototyping a page about bridging the gap between undergraduate calculus and research in Yang Mills quantum gauge theory.</p>
-<p>The motivation for this page is to help me overcome my lack of confidence in my calculus knowledge, which frequently causes me strife in my research into Yang Mills quantum gauge theory. The idea is to find a better solution than the following two reactions to this problem. The first reaction is to give up entirely on research into Yang Mills quantum gauge theory and focus purely on undergraduate level calculus. The second reaction is to deny that I lack some foundational knowledge in calculus, and press forward with increasing psychological strife into the modern papers on Yang Mills quantum theory.</p>
-<p>So my proposed solution is to find logical statements in modern papers on Yang Mills theory whose proofs or derivations are treatable with undergrad level calculus, after unraveling the definitions.</p>
-<p>Let me begin with an example.</p>
-<section id="problem-1." class="level3">
-<h3 class="anchored" data-anchor-id="problem-1.">Problem 1.</h3>
-<p>This problem comes from the section on the <span class="math inline">\(\phi^4_2\)</span> model in <span class="citation" data-cites="BrenneckeCQFT">Brennecke (<a href="#ref-BrenneckeCQFT" role="doc-biblioref">2026</a>)</span>.</p>
-<p>Suppose <span class="math inline">\(f, g \in D(\mathbb T^2) =
-\{f \in C^\infty(\R^2, \C): f(x + k) = f(x) \forall k \in \Z^2 \}\)</span>. Show that <span class="math display">\[
-\left \langle f, \frac{1}{-\Delta + m^2} g
-\right \rangle_{L^2(\mathbb T^2, \C)}
-=
-\sum_{p \in 2\pi \Z^2} \frac{\overline{\hat{f}}(p) \hat{g}(p) }{|p|^2 + m^2}.
-\]</span></p>
-<p>The formula, based on spectral calculus, for <span class="math inline">\(\frac{1}{-\Delta + m^2} g\)</span> is <span class="math display">\[
-(\frac{1}{-\Delta + m^2} g) (p) =
-\left( \mathcal{F}^{-1} \circ \left[ \frac{1}{|\cdot|^2 + m^2}
-\right] \circ \mathcal{F} \right) (p)
-\]</span> where <span class="math display">\[
-(\mathcal{F}f)(p) = \frac{1}{(2\pi)^{d/2}} \int_{\R^d}
-\]</span></p>
-<p>I’m tempted to make a foray into Fourier theory after checking some course notes online. It looks to be a subject full of calculus problems.</p>
-
-
-
-</section>
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-BrenneckeCQFT" class="csl-entry" role="listitem">
-Brennecke, Christian. 2026. <span>“Introduction to Constructive Quantum Field Theory.”</span> Lecture Notes. <a href="https://www.iam.uni-bonn.de/users/brennecke/home">https://www.iam.uni-bonn.de/users/brennecke/home</a>.
+<section id="november-11-2026" class="level2">
+<h2 class="anchored" data-anchor-id="november-11-2026">November 11, 2026</h2>
+<p>I’m currently learning about probability theory in order to prepare for quant interviews. Yes, I am diverging from the Yang-Mills problem. However, as the Yang-Mills problem is highly probabilistic, I have a faint hope that I’ll not diverge too far.</p>
+<p>An important aspect of basic probability theory is being able to count stuff. In the following video, I explain how to count using permutations with repetition, which are bijections from <span class="math inline">\(\{1, \cdots, n \}\)</span> to a multiset <span class="math inline">\(\{1, 1, \cdots, 2, 2, \cdots, 2, \cdots, k, k, \cdots, k\}\)</span>. I use an example from the Grimmett and Stirzaker book on probability theory involving Bridge.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://youtu.be/R3w4dBvJ3GI"><img src="https://img.youtube.com/vi/R3w4dBvJ3GI.jpg" class="img-fluid figure-img"></a></p>
+<figcaption>Permutations with Repetition</figcaption>
+</figure>
 </div>
-</div></section></div></main> <!-- /main -->
+
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
