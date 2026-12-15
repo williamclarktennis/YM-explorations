@@ -1,0 +1,83 @@
+---
+title: "November 2026"
+
+bibliography: references.bib
+
+# format:
+#   html:
+#     code-fold: true
+# jupyter: python3
+---
+
+::: {.hidden}
+$$
+\newcommand\mcy{{\mathcal{Y}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\text{Tr}}
+\def\*#1{\mathbf{#1}}
+$$
+:::
+
+## November 14, 2026
+
+How to run doodle project code from the python interpreter. 
+
+First activate the virtual environment `source .mllab/bin/activate`.
+
+Then navigate to the project folder and start the interpreter `python3`.
+
+Here's the code to set up the doodle classifier for five categories of 
+doodles. 
+
+```
+>>> import neural_network as NN
+>>> five_cat_model = NN.create_model_for_test(5) 
+>>> five_cat_model.load_weights('weights/five_cat_model.weights.h5')
+>>> import tkinter as tk
+>>> root = tk.Tk()
+>>> import UI
+>>> app = UI.DrawingApp(root, num_categories=5, model = five_cat_model)
+```
+
+![My screen after entering these 7 lines of code](pics/doodle-opening-screen.png)
+
+Then draw a doodle of one of the five categories. 
+
+![Doodle of an Ax.](pics/doodle-ax.png)
+
+## November 13, 2026
+
+Steps to run python code on Chromebook. 
+
+Open Terminal.
+
+Click on Penguin User under Linux.
+
+`python3 --version`
+
+Run `python3.9 add.py 4 6`
+
+Now you have run python code on your Chromebook.
+
+
+Next, I want to update my Github repo with the weights 
+from Simon's and my project. 
+
+## November 11, 2026
+
+I'm currently learning about probability theory in order to prepare
+for quant interviews. Yes, I am diverging from the Yang-Mills problem. 
+However, as the Yang-Mills problem is highly probabilistic, I have a faint 
+hope that I'll not diverge too far. 
+
+An important aspect of basic probability theory is being able to count
+stuff. In the following video, I explain how 
+to count using permutations with repetition, 
+which are bijections from $\{1, \cdots, n \}$ to a multiset
+$\{1, 1, \cdots, 2, 2, \cdots, 2, \cdots, k, k, \cdots, k\}$.
+I use an example from the Grimmett and Stirzaker book on probability theory 
+involving Bridge. 
+
+[![Permutations with Repetition](https://img.youtube.com/vi/R3w4dBvJ3GI.jpg)](https://youtu.be/R3w4dBvJ3GI)

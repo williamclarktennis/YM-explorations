@@ -1,6 +1,4 @@
 ---
-title: "'Tis the Yang-Mills Lattice"
-
 bibliography: references.bib
 
 # format:
@@ -9,30 +7,34 @@ bibliography: references.bib
 # jupyter: python3
 ---
 
-::: {.hidden}
-$$
-\newcommand\mcy{{\mathcal{Y}}}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\Tr}{\text{Tr}}
-\def\*#1{\mathbf{#1}}
-$$
-:::
+I'm not yet sure where I fit into the world, 
+but I would like to continue learning by filling in 
+missing details and seeing why things are true
+in my own way. Moving forward, it could be working in small business, 
+working on scientific research, or 
+testing AI frameworks. 
+Below are selected projects.
 
-## November 11, 2026
+## September 2026: *On the Partition Function of Lattice Yang-Mills Theories*
 
-I'm currently learning about probability theory in order to prepare
-for quant interviews. Yes, I am diverging from the Yang-Mills problem. 
-However, as the Yang-Mills problem is highly probabilistic, I have a faint 
-hope that I'll not diverge too far. 
+- Master's thesis [here](pdfs/submitted-master-thesis.pdf)
+- Video [here](https://www.youtube.com/watch?v=o__aNd_dJfI)
 
-An important aspect of basic probability theory is being able to count
-stuff. In the following video, I explain how 
-to count using permutations with repetition, 
-which are bijections from $\{1, \cdots, n \}$ to a multiset
-$\{1, 1, \cdots, 2, 2, \cdots, 2, \cdots, k, k, \cdots, k\}$.
-I use an example from the Grimmett and Stirzaker book on probability theory 
-involving Bridge. 
+<!--
+```{=html}
+<a class="thesis-preview" href="pdfs/submitted-master-thesis.pdf" target="_blank" rel="noopener">
+  <img src="pics/submitted-master-thesis-preview.jpg" alt="Cover of On the Partition Function of Yang-Mills Lattice Theories">
+  <span>Open the submitted thesis (PDF)</span>
+</a>
+```
 
-[![Permutations with Repetition](https://img.youtube.com/vi/R3w4dBvJ3GI.jpg)](https://youtu.be/R3w4dBvJ3GI)
+
+[![Thesis Presentation](https://img.youtube.com/vi/o__aNd_dJfI/0.jpg)](https://www.youtube.com/watch?v=o__aNd_dJfI)
+-->
+
+
+## May 2026: *Beta Ensembles and Tridiagonal Random Matrices*
+
+- Blog post [here](https://williamclarktennis.github.io/YM-explorations/log-gases-my-talk.html)
+- Video [here](https://youtu.be/hUaFmsPi5v0)
+
