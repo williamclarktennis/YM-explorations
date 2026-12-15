@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>’Tis the Yang-Mills Lattice – 'Tis the YM Lattice</title>
+<title>’Tis the YM Lattice</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -69,35 +69,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -132,6 +103,10 @@ window.Quarto = {
  <span class="menu-text">Monthly Archive</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-monthly-archive">    
+        <li>
+    <a class="dropdown-item" href="./November2026.html">
+ <span class="dropdown-text">November 2026</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="./June2026.html">
  <span class="dropdown-text">June 2026</span></a>
@@ -217,52 +192,42 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#november-11-2026" id="toc-november-11-2026" class="nav-link active" data-scroll-target="#november-11-2026">November 11, 2026</a></li>
+  <li><a href="#september-2026-on-the-partition-function-of-lattice-yang-mills-theories" id="toc-september-2026-on-the-partition-function-of-lattice-yang-mills-theories" class="nav-link active" data-scroll-target="#september-2026-on-the-partition-function-of-lattice-yang-mills-theories">September 2026: <em>On the Partition Function of Lattice Yang-Mills Theories</em></a></li>
+  <li><a href="#may-2026-beta-ensembles-and-tridiagonal-random-matrices" id="toc-may-2026-beta-ensembles-and-tridiagonal-random-matrices" class="nav-link" data-scroll-target="#may-2026-beta-ensembles-and-tridiagonal-random-matrices">May 2026: <em>Beta Ensembles and Tridiagonal Random Matrices</em></a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">’Tis the Yang-Mills Lattice</h1>
-</div>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
+<p>I’m not yet sure where I fit into the world, but I would like to continue learning by filling in missing details and seeing why things are true in my own way. Moving forward, it could be working in small business, working on scientific research, or testing AI frameworks. Below are selected projects.</p>
+<section id="september-2026-on-the-partition-function-of-lattice-yang-mills-theories" class="level2">
+<h2 class="anchored" data-anchor-id="september-2026-on-the-partition-function-of-lattice-yang-mills-theories">September 2026: <em>On the Partition Function of Lattice Yang-Mills Theories</em></h2>
+<ul>
+<li>Master’s thesis <a href="pdfs/submitted-master-thesis.pdf">here</a></li>
+<li>Video <a href="https://www.youtube.com/watch?v=o__aNd_dJfI">here</a></li>
+</ul>
+<!--
+```{=html}
+<a class="thesis-preview" href="pdfs/submitted-master-thesis.pdf" target="_blank" rel="noopener">
+  <img src="pics/submitted-master-thesis-preview.jpg" alt="Cover of On the Partition Function of Yang-Mills Lattice Theories">
+  <span>Open the submitted thesis (PDF)</span>
+</a>
+```
 
 
-</header>
-
-
-<div class="hidden">
-<p><span class="math display">\[
-\newcommand\mcy{{\mathcal{Y}}}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\Tr}{\text{Tr}}
-\def\*#1{\mathbf{#1}}
-\]</span></p>
-</div>
-<section id="november-11-2026" class="level2">
-<h2 class="anchored" data-anchor-id="november-11-2026">November 11, 2026</h2>
-<p>I’m currently learning about probability theory in order to prepare for quant interviews. Yes, I am diverging from the Yang-Mills problem. However, as the Yang-Mills problem is highly probabilistic, I have a faint hope that I’ll not diverge too far.</p>
-<p>An important aspect of basic probability theory is being able to count stuff. In the following video, I explain how to count using permutations with repetition, which are bijections from <span class="math inline">\(\{1, \cdots, n \}\)</span> to a multiset <span class="math inline">\(\{1, 1, \cdots, 2, 2, \cdots, 2, \cdots, k, k, \cdots, k\}\)</span>. I use an example from the Grimmett and Stirzaker book on probability theory involving Bridge.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="https://youtu.be/R3w4dBvJ3GI"><img src="https://img.youtube.com/vi/R3w4dBvJ3GI.jpg" class="img-fluid figure-img"></a></p>
-<figcaption>Permutations with Repetition</figcaption>
-</figure>
-</div>
+[![Thesis Presentation](https://img.youtube.com/vi/o__aNd_dJfI/0.jpg)](https://www.youtube.com/watch?v=o__aNd_dJfI)
+-->
+</section>
+<section id="may-2026-beta-ensembles-and-tridiagonal-random-matrices" class="level2">
+<h2 class="anchored" data-anchor-id="may-2026-beta-ensembles-and-tridiagonal-random-matrices">May 2026: <em>Beta Ensembles and Tridiagonal Random Matrices</em></h2>
+<ul>
+<li>Blog post <a href="https://williamclarktennis.github.io/YM-explorations/log-gases-my-talk.html">here</a></li>
+<li>Video <a href="https://youtu.be/hUaFmsPi5v0">here</a></li>
+</ul>
 
 
 </section>
