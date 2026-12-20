@@ -1,0 +1,56 @@
+---
+title: "December 2026"
+bibliography: references.bib
+---
+
+## December 20, 2026
+
+A biased coin is tossed repeatedly with $P(H) = p$ and $P(T) = q = 1-p$.
+What is the expected number of tosses until you see HTH?
+
+Each round a new gambler stakes $1
+and bets their ($1) wealth on H, 
+then their resulting wealth on T, then on H again.
+The first successful gambler coincides with the occurence
+of HTH. 
+
+Let $\xi_1, \xi_2, \cdots$ be the coin tosses, where
+$P(\xi_i = H) = p$ and $P(\xi_i = T) = q$.
+
+Let's look at a martingale for the payout $P^j$ by the casino to the $j$th gambler.
+Up until round $j$, we have $P^j_i = 0$ for $i < j$.
+The payout to this gambler on the $j$th round
+depends on whether $\xi_j = H$ or $\xi_j = T$. 
+For a bet with fair odds, the payout to the gambler
+in the event ${\xi_j = H}$ is 1/p. In other words, 
+$P_j^j = (1/p)1_{\xi_j = H}$.
+This is fair odds because the expected value 
+of the payout minus the stake, in other words, 
+the expected net winnings for the gambler in this round, 
+are 0:
+$$
+E[P^j_j - 1] = E[P_j^j] - 1 = E[(1/p)(1_{\xi_j = H})]
+= (1/p)P(\xi_j = H) -1 = (1/p) \cdot p - 1 = 0.
+$$
+At the next round, $i = j+1$, the gambler puts his 
+entire payout from the previous round (either 0 or $(1/p)$)
+on the event that ${\xi_{j+1} = T}$.
+For a bet with fair odds, the payout to the gambler
+would be $(1/p) \cdot (1/q)$ if she is successful.
+In other words, 
+$$
+P^j_{j+1} = P_j^j \cdot \frac{1}{q} 1_{\xi_{j+1} = T} 1_{P_j \ne 0}.
+$$
+This is fair odds because 
+$$
+\begin{align}
+E[P^j_{j+1} | P^j_j] &= 1_{P^j_j = 0} E[P^j_{j+1}| P^j_j = 0 ] + 1_{P^j_j = 1/p} E[P^j_{j+1} | P^j_j = 1/p]\\
+&= 1_{P^j_j = 0} \frac{E[P^j_{j+1}; P^j_j = 0]}{P(P^j_j = 0)} + 1_{P^j_j = 1/p} \frac{E[P^j_{j+1}; P^j_j = 1/p]}{P[P^j_j = 1/p]}\\
+&= 1_{P^j_j = 0} \cdot 0 + 1_{P^j_j = 1/p} \cdot \frac{P(\xi_{j+1} = T) (1/p)(1/q)}{p}\\
+&= 1_{P^j_j = 0} \cdot 0 + 1_{P^j_j = 1/p} \cdot \frac{1}{p^2}
+\end{align}
+$$
+
+
+
+

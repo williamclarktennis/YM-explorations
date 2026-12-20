@@ -2,14 +2,15 @@ project:
   type: website
 
 website:
-  title: "'Tis the YM Lattice"
+  title: "William Clark"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      # - about.qmd
       - text: "Monthly Archive"
-        menu: 
+        menu:
+          - href: December2026.qmd
           - href: November2026.qmd
           - href: June2026.qmd
           - href: May2026.qmd
@@ -21,13 +22,13 @@ website:
       - phone-notes.qmd
       - text: "Other"
         menu: 
-          - href: glossary.qmd
-          - href: glossary1.qmd
-          - href: log-gases-seminar.qmd
+       #   - href: glossary.qmd
+       #   - href: glossary1.qmd
+       #   - href: log-gases-seminar.qmd
           - href: log-gases-my-talk.qmd
           - href: navigation-thesis-notes.qmd
-          - href: cqft-listing.qmd
-          - href: YangMillsActionBackground.qmd
+       #   - href: cqft-listing.qmd
+       #   - href: YangMillsActionBackground.qmd
 
 
 format:
