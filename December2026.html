@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -176,6 +196,10 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-other">    
         <li>
+    <a class="dropdown-item" href="./quant-puzzles.html">
+ <span class="dropdown-text">Quant Puzzles</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./log-gases-my-talk.html">
  <span class="dropdown-text">Beta Ensembles &amp; Tridiagonal Random Matrices</span></a>
   </li>  
@@ -201,7 +225,10 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#december-20-2026" id="toc-december-20-2026" class="nav-link active" data-scroll-target="#december-20-2026">December 20, 2026</a></li>
+  <li><a href="#december-20-2026" id="toc-december-20-2026" class="nav-link active" data-scroll-target="#december-20-2026">December 20, 2026</a>
+  <ul class="collapse">
+  <li><a href="#the-question" id="toc-the-question" class="nav-link" data-scroll-target="#the-question">The Question</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -229,27 +256,123 @@ window.Quarto = {
 
 <section id="december-20-2026" class="level2">
 <h2 class="anchored" data-anchor-id="december-20-2026">December 20, 2026</h2>
+<section id="the-question" class="level3">
+<h3 class="anchored" data-anchor-id="the-question">The Question</h3>
 <p>A biased coin is tossed repeatedly with <span class="math inline">\(P(H) = p\)</span> and <span class="math inline">\(P(T) = q = 1-p\)</span>. What is the expected number of tosses until you see HTH?</p>
+<section id="the-casino-approach" class="level4">
+<h4 class="anchored" data-anchor-id="the-casino-approach">The Casino Approach</h4>
 <p>Each round a new gambler stakes $1 and bets their ($1) wealth on H, then their resulting wealth on T, then on H again. The first successful gambler coincides with the occurence of HTH.</p>
 <p>Let <span class="math inline">\(\xi_1, \xi_2, \cdots\)</span> be the coin tosses, where <span class="math inline">\(P(\xi_i = H) = p\)</span> and <span class="math inline">\(P(\xi_i = T) = q\)</span>.</p>
-<p>Let’s look at a martingale for the payout <span class="math inline">\(P^j\)</span> by the casino to the <span class="math inline">\(j\)</span>th gambler. Up until round <span class="math inline">\(j\)</span>, we have <span class="math inline">\(P^j_i = 0\)</span> for <span class="math inline">\(i &lt; j\)</span>. The payout to this gambler on the <span class="math inline">\(j\)</span>th round depends on whether <span class="math inline">\(\xi_j = H\)</span> or <span class="math inline">\(\xi_j = T\)</span>. For a bet with fair odds, the payout to the gambler in the event <span class="math inline">\({\xi_j = H}\)</span> is 1/p.&nbsp;In other words, <span class="math inline">\(P_j^j = (1/p)1_{\xi_j = H}\)</span>. This is fair odds because the expected value of the payout minus the stake, in other words, the expected net winnings for the gambler in this round, are 0: <span class="math display">\[
+</section>
+<section id="payout-to-each-gambler" class="level4">
+<h4 class="anchored" data-anchor-id="payout-to-each-gambler">Payout to each Gambler</h4>
+<p>Let’s look at a stochastic process for the total payout <span class="math inline">\((P^j_k)_{k=1}^\infty\)</span> by the casino to the <span class="math inline">\(j\)</span>th gambler (during the entire game up to (and including) round <span class="math inline">\(k\)</span>). Up until round <span class="math inline">\(j\)</span>, we have <span class="math inline">\(P^j_i = 0\)</span> for <span class="math inline">\(i &lt; j\)</span>. The payout to this gambler on the <span class="math inline">\(j\)</span>th round depends on whether <span class="math inline">\(\xi_j = H\)</span> or <span class="math inline">\(\xi_j = T\)</span>. For a bet with fair odds, the payout to the gambler in the event <span class="math inline">\({\xi_j = H}\)</span> is 1/p.&nbsp;In other words, <span class="math inline">\(P_j^j = (1/p)1_{\xi_j = H}\)</span>. (So we now see that <span class="math inline">\(P^j\)</span> is not a martingale.) This is fair odds because the expected value of the payout minus the stake, in other words, the expected net winnings for the gambler in this round, are 0: <span class="math display">\[
 E[P^j_j - 1] = E[P_j^j] - 1 = E[(1/p)(1_{\xi_j = H})]
 = (1/p)P(\xi_j = H) -1 = (1/p) \cdot p - 1 = 0.
 \]</span> At the next round, <span class="math inline">\(i = j+1\)</span>, the gambler puts his entire payout from the previous round (either 0 or <span class="math inline">\((1/p)\)</span>) on the event that <span class="math inline">\({\xi_{j+1} = T}\)</span>. For a bet with fair odds, the payout to the gambler would be <span class="math inline">\((1/p) \cdot (1/q)\)</span> if she is successful. In other words, <span class="math display">\[
 P^j_{j+1} = P_j^j \cdot \frac{1}{q} 1_{\xi_{j+1} = T} 1_{P_j \ne 0}.
-\]</span> This is fair odds because <span class="math display">\[
+\]</span> This is fair odds because <span class="math inline">\(E[P_{j+1}^j] = 1.\)</span></p>
+<p>Proof. <span class="math display">\[
 \begin{align}
 E[P^j_{j+1} | P^j_j] &amp;= 1_{P^j_j = 0} E[P^j_{j+1}| P^j_j = 0 ] + 1_{P^j_j = 1/p} E[P^j_{j+1} | P^j_j = 1/p]\\
-&amp;= 1_{P^j_j = 0} \frac{E[P^j_{j+1}; P^j_j = 0]}{P(P^j_j = 0)} + 1_{P^j_j = 1/p} \frac{E[P^j_{j+1}; P^j_j = 1/p]}{P[P^j_j = 1/p]}\\
-&amp;= 1_{P^j_j = 0} \cdot 0 + 1_{P^j_j = 1/p} \cdot \frac{P(\xi_{j+1} = T) (1/p)(1/q)}{p}\\
-&amp;= 1_{P^j_j = 0} \cdot 0 + 1_{P^j_j = 1/p} \cdot \frac{1}{p^2}
+&amp;= 1_{P^j_j = 0} \frac{E[P^j_{j+1}; P^j_j = 0]}{P(P^j_j = 0)} + 1_{P^j_j = 1/p} \frac{E[P^j_{j+1} 1_{ P^j_j = 1/p}]}{P[P^j_j = 1/p]}\\
+&amp;= 1_{P^j_j = 0} \cdot 0 + 1_{P^j_j = 1/p} \cdot \frac{P(\xi_{j+1} = T, P^j_j = 1/p ) (1/p)(1/q)}{p}\\
+&amp;= 1_{P^j_j = 0} \cdot 0 + 1_{P^j_j = 1/p} \cdot \frac{1}{p} \\
+&amp;= P_j^j,
 \end{align}
+\]</span> so we have <span class="math display">\[
+E[P_{j+1}^j] = E[P_j^j] = 1,
+\]</span> by the law of total probability. End Proof.</p>
+<p>Next we analyze round <span class="math inline">\(j+2\)</span>. Here the gambler stakes her total payout from previous rounds on heads. The fair odds payout will be <span class="math inline">\(1/p\)</span> per dollar. We have <span class="math display">\[
+P_{j+2}^j = P_{j+1}^j \cdot \frac{1}{p} \cdot 1_{\xi_{j+2} = H}.
+\]</span> This is fair odds because <span class="math display">\[\begin{align*}
+    E[P_{j+2}^j] &amp; = E[E[P_{j+2}^j| P_{j+1}^j]] \\
+    &amp;= E[P_{j+1}^j \cdot \frac{1}{p} \cdot E[1_{\xi_{j+2} = H}]] &amp;&amp; (\text{Prop. of cond. exp.}) \\
+    &amp;= E[P_{j+1}^j] \\
+    &amp;= 1,
+\end{align*}\]</span> which says that the expected total payout is no more than the initial stake of the gambler.</p>
+<p>For <span class="math inline">\(i &gt; j+2\)</span>, we have <span class="math inline">\(P_i^j = P^{j}_{j+2}\)</span> because the gambler ceases to bet and just keeps the payout from the last round of her betting strategy.</p>
+</section>
+<section id="the-net-gain-of-the-casino" class="level4">
+<h4 class="anchored" data-anchor-id="the-net-gain-of-the-casino">The net gain of the Casino</h4>
+<p>Let <span class="math inline">\((C_j)_{j=1}^\infty\)</span> be the net gain of the casino during this ordeal for the rounds <span class="math inline">\(j=1, 2, 3, \cdots\)</span>. After the first round and before the second round, we have <span class="math inline">\(C_1 = -P^{1}_1 + 1\)</span>. For the second round, we have <span class="math inline">\(C_2 = -P^{1}_2 + 1 - P^{2}_2 + 1.\)</span> In other words, there are two gamblers, where the first gambler may or may not be active, depending on the first coin toss. At round <span class="math inline">\(k\)</span>, we have <span class="math display">\[
+C_k = k -\sum_{j=1}^k P^{j}_k.
+\]</span> In other words, we account for all gamblers who entered in the previous rounds, and we look at the payout to them in the current round. The upshot of the formula for <span class="math inline">\(C_k\)</span> is that <span class="math inline">\(k\)</span> is the number of gamblers, which corresponds to the number of tosses in the original question. Using the fact that a gambler is only active for at most three rounds, we have <span class="math display">\[\begin{align*}
+C_k &amp;= k - P_{3}^1 - P_{4}^2 - \cdots - P^{k-3}_{k-1} - P^{k-2}_k - P_{k}^{k-1} - P_{k}^{k}\\
+&amp;= k - \left( \sum_{j=1}^{k-3} P_{j+2}^j \right)  - P^{k-2}_k - P_{k}^{k-1} - P_{k}^{k}.
+\end{align*}\]</span> The active payouts here are <span class="math inline">\(P^{k-2}_k, P_{k}^{k-1},\)</span> and <span class="math inline">\(P_{k}^{k}\)</span> for the gamblers who entered at rounds <span class="math inline">\(k-2\)</span>, <span class="math inline">\(k-1\)</span>, and <span class="math inline">\(k\)</span>, respectively.</p>
+<p>Note that <span class="math inline">\(C_k\)</span> is a martingale with respect to the filtration generated by the coin tosses. Let <span class="math inline">\(\mathcal{F}_k = \sigma(\xi_1, \cdots, \xi_{k}).\)</span> We have (for <span class="math inline">\(k \ge 3\)</span>) <span class="math display">\[\begin{align*}
+    E[C_k | \mathcal{F}_{k-1}] &amp;=  E[k - \left( \sum_{j=1}^{k-3} P_{j+2}^j \right)  - P^{k-2}_k - P_{k}^{k-1} - P_{k}^{k} | \mathcal{F}_{k-1}] \\
+    &amp;= (k-3) - \left( \sum_{j=1}^{k-3} P_{j+2}^j \right) + E[3- P_k^{k-2} - P_k^{k-1} - P_k^k | \mathcal{F}_{k-1}].
+\end{align*}\]</span> Let’s compute the conditional expecation term of the 3 active gamblers. After using linearity of conditional expectation, we have three terms, the first of which is <span class="math display">\[\begin{align*}
+    E[1- P_{k}^{k-2} | \mathcal{F}_{k-1}] &amp;=
+    E[1 - P_{k-1}^{k-2} \cdot (1/p) \cdot 1_{\xi_k = H} | \mathcal{F}_{k-1}]\\
+    &amp;= 1 - P_{k-1}^{k-2} \cdot (1/p) \cdot E[1_{\xi_{k} = H}] \\
+    &amp;= 1 - P_{k-1}^{k-2}.
+\end{align*}\]</span> The second is <span class="math display">\[\begin{align*}
+    E[1 - P_{k}^{k-1}| \mathcal{F}_{k-1}] &amp;= E[P_{k-1}^{k-1} \cdot (1/q) \cdot 1_{\xi_k = T} | \mathcal{F}_{k-1}] \\
+    &amp;= 1 - P_{k-1}^{k-1} \cdot (1/q) \cdot E[1_{\xi_k = T}] \\
+    &amp;= 1 - P_{k-1}^{k-1}.
+\end{align*}\]</span> The third term is <span class="math display">\[\begin{align*}
+    E[1 - P_k^k | \mathcal{F}_{k-1}] &amp;= E[1 - (1/p) \cdot 1_{\xi_k = H} | \mathcal{F}_{k-1}] \\
+    &amp;= 0.
+\end{align*}\]</span> Hence, <span class="math display">\[
+    E[3- P_k^{k-2} - P_k^{k-1} - P_k^k | \mathcal{F}_{k-1}] =
+    2 - P_{k-1}^{k-2} - P_{k-1}^{k-1}.
+\]</span> Picking up from earlier, we have <span class="math display">\[\begin{align*}
+    E[C_k | \mathcal{F}_{k-1}] &amp;= k-1 - \left( \sum_{j=1}^{k-3} P_{j+2}^j \right) - P_{k-1}^{k-2} - P_{k-1}^{k-1} \\
+        &amp;= k-1 - \left( \sum_{j=1}^{k-3} P_{k-1}^j \right) - P_{k-1}^{k-2} - P_{k-1}^{k-1}\\
+        &amp;= k-1 - \left( \sum_{j=1}^{k-1} P_{k-1}^j \right) \\
+        &amp;= C_{k-1}.
+\end{align*}\]</span></p>
+</section>
+<section id="the-stopping-time-and-justifying-optional-stopping" class="level4">
+<h4 class="anchored" data-anchor-id="the-stopping-time-and-justifying-optional-stopping">The stopping time and justifying optional stopping</h4>
+<p>Next, we let <span class="math inline">\(T = \inf \{ j \ge 3: \xi_{j-2} = H, \xi_{j-1} = T, \xi_j = H\}.\)</span> Note that <span class="math inline">\(T\)</span> is a function on the probability space <span class="math inline">\(\Omega = \{\omega = \omega_{i=1}^\infty: \omega_i \in \{H,T\}\}.\)</span></p>
+<p>Theorem 3.14 <span class="citation" data-cites="eberle">Eberle (<a href="#ref-eberle" role="doc-biblioref">2024-2025</a>)</span> says that in order to use the formula <span class="math inline">\(E[C_{T}] = E[C_1]\)</span>, we need to check that <span class="math inline">\({T = \infty}\)</span> is an event with <span class="math inline">\(0\)</span> probability, and that there exists some <span class="math inline">\(P\)</span>-integrable random variable <span class="math inline">\(Y\)</span> such that for any <span class="math inline">\(n \ge 1\)</span>, we have <span class="math display">\[
+|C_{\min(T, n) }| \le Y.
 \]</span></p>
+<p>Let <span class="math inline">\(A_{3k}\)</span> be the event that <span class="math inline">\(\xi_{3k-2} = H\)</span>, <span class="math inline">\(\xi_{3k-1} = T\)</span>, and <span class="math inline">\(\xi_{3k} = H\)</span>. Note that <span class="math inline">\(A_{3k}\)</span> and <span class="math inline">\(A_{3j}\)</span> are independent for <span class="math inline">\(j \ne k\)</span>. Note also that <span class="math display">\[\{T = \infty\} \subset \bigcap_{k=1}^\infty A_{3k}^c,\]</span> because if the occurence of HTH never happens, then it must mean it doesn’t happen in any of those 3-roll blocks. By independence, we then have <span class="math display">\[
+P[T = \infty] \le \prod_{k=1}^\infty P[A_{3k}] = \prod_{k=1}^{\infty} (1-pqp) = 0.
+\]</span></p>
+<p>For the integrability requirement, note that <span class="math display">\[\begin{align*}
+|C_{\min(T, n) }| &amp;= |1_{T \le n} C_T + 1_{T &gt; n} C_n| \\
+&amp;= |1_{T \le n}\left(T - \frac{1}{p\cdot q\cdot p} - \frac{1}{p}\right) +
+1_{T &gt; n} \left(n - P_{n}^{n-1} - P_{n}^n\right)|.
+\end{align*}\]</span> We have that, if <span class="math inline">\(T &gt; n\)</span>, then <span class="math display">\[
+|- P_{n}^{n-1} - P_{n}^n| \le \max(\frac{1}{pq}, 1/q) = \frac{1}{pq}
+\]</span> because either the <span class="math inline">\(n\)</span>th gambler won on heads at the <span class="math inline">\(n\)</span>th round, or the <span class="math inline">\((n-1)\)</span>th gambler won on heads in the <span class="math inline">\(n-1\)</span>th round and on tails in the <span class="math inline">\(n\)</span>th round, or none of them won at all. Therefore <span class="math display">\[
+|C_{\min(T, n) }| \le T + \max(\frac{1}{p\cdot q\cdot p} + \frac{1}{p}, \frac{1}{pq}) = T + \frac{1}{p\cdot q\cdot p} + \frac{1}{p}.
+\]</span></p>
+<p>Therefore we let <span class="math inline">\(Y = T + \frac{1}{p\cdot q\cdot p} + \frac{1}{p}\)</span>. Note that the constant term <span class="math inline">\((\frac{1}{p\cdot q\cdot p} + \frac{1}{p})\)</span> is bounded and therefore integrable, because the probability space is a finite measure space. Therefore it remains to show that <span class="math inline">\(T\)</span> is <span class="math inline">\(P-\)</span>integrable, i.e.&nbsp;<span class="math inline">\(E[T] &lt; \infty\)</span>.</p>
+<p>Proof. The tail formula says <span class="math inline">\(E[T] = \sum_{k=0}^\infty P[T &gt; k].\)</span> We have <span class="math display">\[\begin{align*}
+    \sum_{k=0}^\infty P[T &gt; k] =&amp; P[T &gt; 0] + P[T &gt; 1] + P[T &gt; 2] \\
+    &amp;+ P[T &gt; 3] + P[T &gt; 4] + P[T &gt; 5] \\
+    &amp;+ P[T &gt; 6] + P[T &gt; 7] + P[T &gt; 8] \\
+    &amp;+ \cdots.
+\end{align*}\]</span> The first row on the right hand side can be bounded above by <span class="math inline">\(3\)</span>. Consider each term in the second row. For instance, when <span class="math inline">\({T &gt; 3}\)</span>, this implies that the first block of three tosses does not satisfy the pattern <span class="math inline">\(HTH\)</span>, so <span class="math inline">\(P[T &gt; 3] \le P[A_3^c] = 1 - pqp.\)</span> The same holds for the other two terms in the second row, so the second row is bounded by <span class="math inline">\(3 \cdot (1 - pqp)\)</span>. Similarly, the third row is bounded by <span class="math inline">\(3 \cdot (1 - pqp)^2\)</span>, because the first and second blocks both don’t have the HTH pattern. Hence, <span class="math display">\[
+    E[T] = \sum_{k=0}^\infty P[T &gt; k] \le 3 + \sum_{k=1}^\infty 3 \cdot (1 - pqp)^k = 3 \frac{1}{1 - 1 + pqp}.
+\]</span> End Proof.</p>
+</section>
+<section id="applying-optional-stopping" class="level4">
+<h4 class="anchored" data-anchor-id="applying-optional-stopping">Applying Optional Stopping</h4>
+<p>We have <span class="math display">\[
+0 = E[C_1] = E[C_T] = E[T - \frac{1}{pqp} - \frac{1}{p}] = E[T]-  \frac{1}{pqp} - \frac{1}{p},
+\]</span> where the second equality is the optional stopping theorem. Hence, <span class="math display">\[
+E[T] = \frac{1}{pqp} + \frac{1}{p}.
+\]</span> Therefore, the expected number of tosses until you see HTH is <span class="math inline">\(\frac{1}{pqp} + \frac{1}{p}\)</span>.</p>
+
 
 
 </section>
+</section>
+</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-eberle" class="csl-entry" role="listitem">
+Eberle, Andreas. 2024-2025. <span>“Stochastic Processes.”</span> Lecture Notes. <a href="https://wt.iam.uni-bonn.de/eberle/home">https://wt.iam.uni-bonn.de/eberle/home</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
