@@ -7,13 +7,22 @@ bibliography: references.bib
 # jupyter: python3
 ---
 
-I'm not yet sure where I fit into the world, 
-but I would like to continue learning by filling in 
+This website originated on December 9, 2025
+to host my research notes related to the Yang-Mills Millenium problem
+and my Master's in math at the University of Bonn.
+Since finishing my Master's in September, 
+I have seen that this website format is also suitable for a general-purpose-research-notes 
+website. Therefore I decided to extend this website to 
+research notes outside of the Yang-Mills problem or my
+Master's studies.
+
+I think one of the unifying themes of my research notes
+is my approach to learning.
+My favorite way to learn rigorous ideas is by filling in 
 missing details and seeing why things are true
-in my own way. Moving forward, it could be working in small business, 
-working on scientific research, or 
-testing AI frameworks. 
-Below are selected projects.
+in my own way.
+Below are selected projects, big and small, where
+this approach is on display.
 
 ## September 2026: *On the Partition Function of Lattice Yang-Mills Theories*
 
@@ -38,3 +47,9 @@ Below are selected projects.
 - Blog post [here](https://williamclarktennis.github.io/YM-explorations/log-gases-my-talk.html)
 - Video [here](https://youtu.be/hUaFmsPi5v0)
 
+
+# Other Areas:
+
+## December 2026: *Quant Puzzles*
+
+- Blog Post [here](https://williamclarktennis.github.io/YM-explorations/quant-puzzles.html)

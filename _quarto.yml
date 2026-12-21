@@ -25,6 +25,7 @@ website:
        #   - href: glossary.qmd
        #   - href: glossary1.qmd
        #   - href: log-gases-seminar.qmd
+          - href: quant-puzzles.qmd
           - href: log-gases-my-talk.qmd
           - href: navigation-thesis-notes.qmd
        #   - href: cqft-listing.qmd
